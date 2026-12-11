@@ -1,0 +1,539 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="My Ecommerce Store — curated everyday essentials, tech, and lifestyle products delivered fast across India.">
+    <title>My Ecommerce Store | Modern Online Shopping</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2327272a'/%3E%3Cstop offset='1' stop-color='%2309090b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='1.5' y='1.5' width='61' height='61' rx='14.5' fill='none' stroke='%23facc15' stroke-opacity='0.45' stroke-width='2'/%3E%3Cpath d='M20 24h24l-2.4 20.4A4 4 0 0 1 37.6 48H26.4a4 4 0 0 1-4-3.6L20 24Z' fill='none' stroke='%23facc15' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M25 24v-4a7 7 0 0 1 14 0v4' fill='none' stroke='%23f8fafc' stroke-width='3.5' stroke-linecap='round'/%3E%3Ccircle cx='46' cy='18' r='4.5' fill='%23fde047'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script defer src="{% static 'js/store.js' %}"></script>
+</head>
+
+<body id="top">
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Top Announcement Bar -->
+    <div class="announcement-bar" role="region" aria-label="Store announcements">
+        <div class="container announcement-inner">
+            <span>Free shipping on orders above ₹999 &bull; Cash on Delivery &amp; UPI accepted</span>
+            <a href="#products" class="announcement-link">
+                <span>Explore Deals</span>
+                <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/>
+                    <path d="m12 5 7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Sticky Navbar -->
+    <header class="site-header">
+        <div class="container navbar">
+            <a href="#top" class="brand" aria-label="My Ecommerce Store home">
+                <span class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 7h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/>
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                    </svg>
+                </span>
+                <span class="brand-text">My Ecommerce Store</span>
+            </a>
+
+            <div class="search-box" role="search">
+                <span class="search-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                </span>
+                <input
+                    type="search"
+                    id="product-search"
+                    class="search-input"
+                    placeholder="Search products..."
+                    aria-label="Search products"
+                    value="{{ search_query|default:'' }}"
+                    autocomplete="off"
+                >
+                <button type="button" id="clear-search" class="search-clear" aria-label="Clear search" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"/>
+                        <path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav id="nav-menu" class="nav-links" aria-label="Primary navigation">
+                <a href="#top" class="nav-link">Home</a>
+                <a href="#products" class="nav-link">Products</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" id="cart-toggle" class="cart-btn" aria-label="Open shopping cart" aria-controls="cart-drawer" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1"/>
+                        <circle cx="17" cy="20" r="1"/>
+                        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"/>
+                    </svg>
+                    <span class="cart-btn-label">Cart</span>
+                    <span id="cart-count" class="cart-badge" aria-hidden="true">0</span>
+                    <span id="cart-live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true">0 items in cart</span>
+                </button>
+
+                <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu" aria-controls="nav-menu" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <span class="hero-badge">New Season Collection</span>
+                    <h1 class="hero-title">Quality Essentials Crafted for Everyday Living</h1>
+                    <p class="hero-subtitle">
+                        Discover thoughtfully curated products at transparent prices in ₹ &mdash; backed by fast dispatch, verified quality, and seamless doorstep delivery.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn btn-primary">Shop Now</a>
+                        <a href="#about" class="btn btn-outline">Why Choose Us</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <strong>{% if total_products is not None %}{{ total_products }}{% else %}{{ products|length }}{% endif %}</strong>
+                            <span>Curated Items</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>24&ndash;48h</strong>
+                            <span>Fast Dispatch</span>
+                        </div>
+                        <div class="hero-stat">
+                            <strong>100%</strong>
+                            <span>Verified Quality</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" aria-hidden="true">
+                    <div class="hero-showcase-card">
+                        <div class="showcase-pill">Featured Storefront</div>
+                        <div class="showcase-grid">
+                            <div class="showcase-tile">
+                                <span class="tile-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                                    </svg>
+                                </span>
+                                <span class="tile-title">Express Delivery</span>
+                                <span class="tile-meta">Pan-India Shipping</span>
+                            </div>
+                            <div class="showcase-tile">
+                                <span class="tile-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </span>
+                                <span class="tile-title">Buyer Protection</span>
+                                <span class="tile-meta">7-Day Easy Returns</span>
+                            </div>
+                            <div class="showcase-tile">
+                                <span class="tile-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M6 3h12l4 6-10 13L2 9Z"/>
+                                        <path d="M11 3 8 9l4 13 4-13-3-6"/>
+                                        <path d="M2 9h20"/>
+                                    </svg>
+                                </span>
+                                <span class="tile-title">Fair Pricing</span>
+                                <span class="tile-meta">Direct Value in ₹</span>
+                            </div>
+                            <div class="showcase-tile">
+                                <span class="tile-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>
+                                    </svg>
+                                </span>
+                                <span class="tile-title">Dedicated Support</span>
+                                <span class="tile-meta">7 Days a Week</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Benefits / Categories Strip -->
+        <section class="benefits-strip" aria-label="Store highlights">
+            <div class="container benefits-grid">
+                <div class="benefit-item">
+                    <span class="benefit-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/>
+                            <path d="M15 18H9"/>
+                            <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/>
+                            <circle cx="17" cy="18" r="2"/>
+                            <circle cx="7" cy="18" r="2"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Free Shipping</h3>
+                        <p>On orders over ₹999</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Secure Checkout</h3>
+                        <p>UPI, Cards &amp; COD ready</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Easy Returns</h3>
+                        <p>Hassle-free 7-day policy</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <span class="benefit-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="6"/>
+                            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3>Top Quality</h3>
+                        <p>Checked before dispatch</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Catalog Section -->
+        <section id="products" class="section products-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Catalog</span>
+                        <h2 class="section-title">Our Products</h2>
+                        <p class="section-subtitle">Browse our latest selection. Add items straight to your cart or open Quick View for full details.</p>
+                    </div>
+                    <div class="products-toolbar">
+                        <span id="product-count" class="products-count" aria-live="polite">
+                            Showing {{ products|length }} product{{ products|length|pluralize }}
+                        </span>
+                        <select id="stock-filter" class="control-select" aria-label="Filter by availability">
+                            <option value="all">All Items</option>
+                            <option value="in-stock">In Stock Only</option>
+                        </select>
+                        <select id="product-sort" class="control-select" aria-label="Sort products">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                            <option value="name-asc">Name: A to Z</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="product-grid" class="products">
+                    {% for p in products %}
+                    <article
+                        class="product-card"
+                        data-id="{{ p.id }}"
+                        data-name="{{ p.name }}"
+                        data-price="{{ p.price }}"
+                        data-stock="{{ p.stock }}"
+                        data-image="{{ p.image|default:'' }}"
+                        data-description="{{ p.description }}"
+                    >
+                        <div class="product-media">
+                            {% if p.image %}
+                            <img src="{{ p.image }}" alt="{{ p.name }}" class="product-image" loading="lazy">
+                            {% else %}
+                            <div class="product-image-fallback" role="img" aria-label="{{ p.name }} image placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                                    <path d="m21 15-5-5L5 21"/>
+                                </svg>
+                                <span>{{ p.name }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if p.stock <= 0 %}
+                            <span class="stock-badge out-of-stock">Out of Stock</span>
+                            {% elif p.stock <= 5 %}
+                            <span class="stock-badge low-stock">Low Stock ({{ p.stock }} left)</span>
+                            {% else %}
+                            <span class="stock-badge in-stock">In Stock</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="product-body">
+                            <h3 class="product-title">{{ p.name }}</h3>
+                            <p class="product-description">{{ p.description|truncatewords:18 }}</p>
+
+                            <div class="product-footer">
+                                <div class="price-group">
+                                    <span class="price">₹{{ p.price }}</span>
+                                </div>
+                                <div class="product-actions">
+                                    <button type="button" class="btn btn-outline btn-quick-view" data-id="{{ p.id }}">
+                                        Quick View
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary btn-add-cart"
+                                        data-id="{{ p.id }}"
+                                        {% if p.stock <= 0 %}disabled aria-disabled="true"{% endif %}
+                                    >
+                                        {% if p.stock <= 0 %}Sold Out{% else %}Add to Cart{% endif %}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                    {% empty %}
+                    <div class="empty-state">
+                        <span class="empty-state-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                                <path d="m3.3 7 8.7 5 8.7-5"/>
+                                <path d="M12 22V12"/>
+                            </svg>
+                        </span>
+                        <h3>No products available yet</h3>
+                        <p>Add products in the Django admin panel to display them in your storefront.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div id="search-empty" class="empty-state" hidden>
+                    <span class="empty-state-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.3-4.3"/>
+                        </svg>
+                    </span>
+                    <h3>No matching products found</h3>
+                    <p>Try clearing your search filter or switching availability options.</p>
+                    <button type="button" id="reset-filters-btn" class="btn btn-outline">Reset Filters</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About & Social Proof Section -->
+        <section id="about" class="section about-section">
+            <div class="container about-grid">
+                <div class="about-content">
+                    <span class="section-eyebrow">Our Story</span>
+                    <h2 class="section-title">About My Ecommerce Store</h2>
+                    <p class="about-lead">
+                        We sell quality products at the best prices &mdash; combining reliable sourcing, transparent pricing, and responsive customer support.
+                    </p>
+                    <p class="about-text">
+                        Every item in our catalog is inspected before shipment so you receive dependable products without inflated markups. Whether you are upgrading your daily setup or picking up a thoughtful gift, we make online shopping effortless.
+                    </p>
+                    <div class="about-cta-row">
+                        <a href="#products" class="btn btn-primary">Browse the Collection</a>
+                        <span class="proof-pill">
+                            <svg class="icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                            </svg>
+                            <span>4.9/5 Average Buyer Rating</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="about-cards">
+                    <div class="info-card">
+                        <h3>Curated Selection</h3>
+                        <p>Only practical, high-value products make it to our storefront catalog.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Honest Pricing</h3>
+                        <p>Clear prices in ₹ with zero hidden fees at checkout.</p>
+                    </div>
+                    <div class="info-card">
+                        <h3>Customer First</h3>
+                        <p>Quick support responses and smooth return assistance whenever needed.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <span class="section-eyebrow">Get in Touch</span>
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="section-subtitle">
+                        Have a question about an order, product specs, or bulk pricing? Reach out to our team anytime.
+                    </p>
+                    <ul class="contact-list">
+                        <li>
+                            <strong>Email:</strong>
+                            <a href="mailto:support@mystore.com">support@mystore.com</a>
+                        </li>
+                        <li>
+                            <strong>Hours:</strong>
+                            <span>Mon &ndash; Sun, 9:00 AM &ndash; 8:00 PM IST</span>
+                        </li>
+                        <li>
+                            <strong>Dispatch Center:</strong>
+                            <span>Bengaluru &amp; Mumbai Fulfillment Hubs</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <form id="contact-form" class="contact-form" novalidate>
+                    <h3>Send a Message</h3>
+                    <div class="form-group">
+                        <label for="contact-name">Your Name</label>
+                        <input type="text" id="contact-name" name="name" placeholder="Aarav Sharma" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email Address</label>
+                        <input type="email" id="contact-email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="3" placeholder="How can we help you?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <p id="contact-feedback" class="form-feedback" aria-live="polite" hidden></p>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#top" class="brand footer-brand-link">
+                    <span class="brand-text">My Ecommerce Store</span>
+                </a>
+                <p>Modern online shopping with curated essentials, transparent ₹ pricing, and dependable delivery.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Shop</h4>
+                <a href="#products">All Products</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="mailto:support@mystore.com">support@mystore.com</a>
+                <span>7-Day Easy Returns</span>
+                <span>Pan-India Delivery</span>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 My Ecommerce Store. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Quick View Modal -->
+    <div id="quick-view-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" id="modal-close" class="modal-close" aria-label="Close quick view" data-close-modal>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+            <div class="modal-content-grid">
+                <div id="modal-image-wrap" class="modal-media"></div>
+                <div class="modal-details">
+                    <span id="modal-badge" class="stock-badge"></span>
+                    <h2 id="modal-title" class="modal-title"></h2>
+                    <p id="modal-price" class="modal-price"></p>
+                    <p id="modal-stock" class="modal-stock"></p>
+                    <p id="modal-description" class="modal-description"></p>
+                    <div class="modal-actions">
+                        <button type="button" id="modal-add-cart" class="btn btn-primary">Add to Cart</button>
+                        <button type="button" class="btn btn-outline" data-close-modal>Continue Shopping</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-over Cart Drawer -->
+    <div id="cart-overlay" class="drawer-overlay" aria-hidden="true"></div>
+    <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+        <div class="cart-header">
+            <h2 id="cart-drawer-title">Your Cart</h2>
+            <button type="button" id="cart-close" class="modal-close" aria-label="Close cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"/>
+                    <path d="m6 6 12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="cart-body">
+            <div id="cart-items" class="cart-items"></div>
+            <div id="cart-empty" class="cart-empty">
+                <span class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="20" r="1"/>
+                        <circle cx="17" cy="20" r="1"/>
+                        <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H7"/>
+                    </svg>
+                </span>
+                <p>Your cart is currently empty.</p>
+                <button type="button" id="cart-shop-btn" class="btn btn-outline">Browse Products</button>
+            </div>
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">₹0.00</strong>
+            </div>
+            <p class="cart-note">Taxes and shipping calculated at checkout.</p>
+            <div class="cart-footer-actions">
+                <button type="button" id="cart-clear" class="btn btn-outline">Clear Cart</button>
+                <button type="button" id="cart-checkout" class="btn btn-primary">Checkout</button>
+            </div>
+            <div id="cart-feedback" class="cart-feedback" aria-live="polite" hidden></div>
+        </div>
+    </aside>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+
+</html>
